@@ -69,7 +69,7 @@ const R=[
  {t:'Raindrops',s:'Single',yt:'JXYNH9GDLKs'},
  {t:'Trigger',s:'with Jack Brown',yt:'mozPJ78phe0',f:'collab'},
  {t:'XTC',s:'with Phlamyx',yt:'deTg3PbYNvk',f:'collab'},
- {t:'Victory',s:'with Phlamyx',f:'collab'},
+ {t:'Victory',s:'with Phlamyx',img:'https://i.scdn.co/image/ab67616d00001e023b76cfcf07b78c1b455c4e1a',url:'https://open.spotify.com/track/2PnuLoyk0WmPIMm2iK4lbH',f:'collab'},
  {t:'Without You',s:'Single',yt:'i27DM1nt6Fc'},
  {t:'Take Me Somewhere',s:'Single',yt:'nivfRLa_vRw'},
  {t:'Down Tonight',s:'Mustache Crew Records',yt:'fNY_G1QoVHI'},
@@ -77,15 +77,15 @@ const R=[
  {t:'All That It Takes',s:'Single',yt:'rVmBHjjlN5Y'},
  {t:'Who I Am',s:'Extended mix',yt:'FcIaOlVNizE'},
  {t:'I Wanna Go',s:'Radio mix',yt:'4C_yvTaKPRM'},
- {t:'I Need You',s:'Club mix & radio edit'},
+ {t:'I Need You',s:'Club mix & radio edit',img:'https://i1.sndcdn.com/artworks-iTV8rP0AAZPC-0-t500x500.jpg',url:'https://soundcloud.com/user-871210296/i-need-you-club-mix'},
  {t:'Jump',s:'Extended edit',yt:'k0_yXPtE190'},
  {t:'Set Me Free',s:'Mustache Crew Records',yt:'DKcQV2BUo2Q'},
- {t:'Falling Down',s:'Single'},
- {t:'No Escape',s:'Single'},
- {t:'Me and You',s:'Single'}
+ {t:'Falling Down',s:'Single',img:'https://i.scdn.co/image/ab67616d00001e024d134fad56ecf6ecc6976f3e',url:'https://open.spotify.com/track/4cNzfyboCyxslUo2ST4hHB'},
+ {t:'No Escape',s:'Single',img:'https://i.scdn.co/image/ab67616d00001e02d675aaff8e8afaa888b913a7',url:'https://open.spotify.com/track/09mBKwssPMHnpWvJ2ziICl'},
+ {t:'Me and You',s:'Deep House Natural',yt:'UB8Wnh9lasI'}
 ].map(r=>({...r,url:r.url||(r.yt?yt(r.yt):SP)}));
 const box=document.getElementById('all');
-const show=f=>renderCards(box,f==='all'?R:R.filter(r=>r.f===f));
+const show=f=>{const L=f==='all'?R:R.filter(r=>r.f===f);renderCards(box,L);box.querySelectorAll('.thumb').forEach((t,i)=>{if(L[i].img)t.innerHTML=`<img src="${L[i].img}" alt="${L[i].t} cover" loading="lazy">`})};
 show('all');
 document.getElementById('filters').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music | DJ Spare</title>
+<meta name="claude:search" content="Music page of the DJ Spare website listing all his releases as clickable cover cards with filters, a Spotify player and his record labels. Black and green discography page.">
+<meta name="description" content="Every DJ Spare release in one place: Hit My Phone, Drive Me Home, Baddies, Trigger, XTC and more. Stream on Spotify, YouTube and SoundCloud.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="music">
+<nav id="nav"></nav>
+
+<header class="ph"><div class="wrap">
+  <h1>THE <span>MUSIC</span></h1>
+  <p>Every DJ Spare release in one place. Tap any card to play it.</p>
+  <div class="chips" style="margin-top:22px">
+    <a href="https://open.spotify.com/artist/2Pr8lBPforDfEUSQFMMPYg" target="_blank" rel="noopener">Spotify</a>
+    <a href="https://www.youtube.com/@djspare416" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://soundcloud.com/user-871210296" target="_blank" rel="noopener">SoundCloud</a>
+  </div>
+</div></header>
+
+<!-- SPOTIFY PLAYER -->
+<section><div class="wrap">
+  <h2>PLAY ON <span>SPOTIFY</span></h2>
+  <iframe style="border-radius:14px;border:0;display:block" src="https://open.spotify.com/embed/artist/2Pr8lBPforDfEUSQFMMPYg?theme=0" width="100%" height="452" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="DJ Spare on Spotify"></iframe>
+</div></section>
+
+<!-- ALL RELEASES -->
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.filters button{font:600 15px Inter,sans-serif;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px}
+.filters button.on{background:var(--g);color:#031a0b;border-color:var(--g)}
+</style>
+<section><div class="wrap">
+  <h2>ALL <span>RELEASES</span></h2>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="new">2026</button>
+    <button data-f="collab">Collabs</button>
+  </div>
+  <div class="grid" id="all"></div>
+</div></section>
+
+<!-- LABELS -->
+<section><div class="wrap">
+  <h2>RELEASED <span>WITH</span></h2>
+  <p class="mute" style="max-width:640px">DJ Spare has put out music with these record labels:</p>
+  <div class="chips" style="margin-top:18px">
+    <span>LFTD Global</span><span>Mustache Crew Records</span><span>The Anchor Records</span><span>Gangster City Label</span><span>Almighty1 Music</span><span>Deep House Natural</span><span>G-Mafia Records</span>
+  </div>
+</div></section>
+
+<footer id="footer"></footer>
+<script src="script.js"></script>
+<script>
+{
+const SP='https://open.spotify.com/artist/2Pr8lBPforDfEUSQFMMPYg';
+const yt=id=>'https://www.youtube.com/watch?v='+id;
+const R=[
+ {t:'Drive Me Home',s:'Oct 2026 · Mustache Crew Records',yt:'d5C8mWCpZ7U',url:'https://open.spotify.com/track/0pU7vmr8po1hA0juuvrAM3',f:'new'},
+ {t:'Hit My Phone',s:'Sep 2026 · LFTD Global',yt:'AAFHwcHdZh4',url:'https://open.spotify.com/track/1rSK5ZYYBano8GsZ3RNy93',f:'new'},
+ {t:'Baddies',s:'Single',yt:'Losz_eS7G5s'},
+ {t:'Raindrops',s:'Single',yt:'JXYNH9GDLKs'},
+ {t:'Trigger',s:'with Jack Brown',yt:'mozPJ78phe0',f:'collab'},
+ {t:'XTC',s:'with Phlamyx',yt:'deTg3PbYNvk',f:'collab'},
+ {t:'Victory',s:'with Phlamyx',f:'collab'},
+ {t:'Without You',s:'Single',yt:'i27DM1nt6Fc'},
+ {t:'Take Me Somewhere',s:'Single',yt:'nivfRLa_vRw'},
+ {t:'Down Tonight',s:'Mustache Crew Records',yt:'fNY_G1QoVHI'},
+ {t:'Pretending',s:'Single',yt:'whJNKO9tvrI'},
+ {t:'All That It Takes',s:'Single',yt:'rVmBHjjlN5Y'},
+ {t:'Who I Am',s:'Extended mix',yt:'FcIaOlVNizE'},
+ {t:'I Wanna Go',s:'Radio mix',yt:'4C_yvTaKPRM'},
+ {t:'I Need You',s:'Club mix & radio edit'},
+ {t:'Jump',s:'Extended edit',yt:'k0_yXPtE190'},
+ {t:'Set Me Free',s:'Mustache Crew Records',yt:'DKcQV2BUo2Q'},
+ {t:'Falling Down',s:'Single'},
+ {t:'No Escape',s:'Single'},
+ {t:'Me and You',s:'Single'}
+].map(r=>({...r,url:r.url||(r.yt?yt(r.yt):SP)}));
+const box=document.getElementById('all');
+const show=f=>renderCards(box,f==='all'?R:R.filter(r=>r.f===f));
+show('all');
+document.getElementById('filters').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+ show(b.dataset.f);
+});
+}
+</script>
+</body>
+</html>

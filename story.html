@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story &amp; Sets | DJ Spare</title>
+<meta name="claude:search" content="Story and sets page of the DJ Spare website with a timeline of his journey as a DJ, live set and mix videos, visualisers and collaborators. Black and green artist bio page.">
+<meta name="description" content="DJ Spare's story from his first mixes at 15 to releases with LFTD Global and Mustache Crew Records. Watch his live sets and mixes.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="story">
+<nav id="nav"></nav>
+
+<!-- HEADER -->
+<style>
+.ph .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center}
+.ph .me{justify-self:center;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--g);box-shadow:0 0 60px rgba(34,227,107,.35)}
+@media(max-width:800px){.ph .wrap{grid-template-columns:1fr}.ph .me{order:-1;width:min(200px,55vw)}}
+</style>
+<header class="ph"><div class="wrap">
+  <div>
+    <h1>STORY <span>&amp; SETS</span></h1>
+    <p>DJ Spare is Kai Smith, a 21 year old DJ and producer from the UK. He started mixing at 15 and now releases his own tracks with record labels.</p>
+  </div>
+  <img class="me" src="logo.jpg" alt="DJ Spare logo">
+</div></header>
+
+<!-- TIMELINE -->
+<style>
+.tl{position:relative;display:grid;gap:22px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--g),var(--g2))}
+.tl div{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tl div::before{content:"";position:absolute;left:-32px;top:22px;width:17px;height:17px;border-radius:50%;background:var(--g);box-shadow:0 0 14px var(--g)}
+.tl b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;color:var(--g);display:block}
+.tl p{margin:4px 0 0}
+</style>
+<section><div class="wrap">
+  <h2>THE <span>JOURNEY</span></h2>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<!-- SETS -->
+<section><div class="wrap">
+  <h2>LIVE SETS <span>&amp; MIXES</span></h2>
+  <div class="vids" id="sets"></div>
+</div></section>
+
+<!-- MORE VIDEOS -->
+<section><div class="wrap">
+  <h2>MORE <span>VISUALISERS</span></h2>
+  <div class="vids" id="more"></div>
+  <p style="margin-top:28px"><a class="btn ghost" href="https://www.youtube.com/@djspare416" target="_blank" rel="noopener">All videos on YouTube</a></p>
+</div></section>
+
+<!-- COLLABS + FOLLOW -->
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px}
+.box h3{font-size:30px;margin-bottom:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap two">
+  <div class="box">
+    <h3>WORKED <span style="color:var(--g)">WITH</span></h3>
+    <p class="mute">Artists DJ Spare has made music with:</p>
+    <div class="chips"><span>Jack Brown</span><span>Phlamyx</span><span>t.d.g</span></div>
+  </div>
+  <div class="box">
+    <h3>FOLLOW <span style="color:var(--g)">THE JOURNEY</span></h3>
+    <p class="mute">New music, clips and behind the scenes go up on Instagram and TikTok first.</p>
+    <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px">
+      <a class="btn" href="https://www.instagram.com/djspare01" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn ghost" href="https://www.tiktok.com/@djspare01" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</div></section>
+
+<footer id="footer"></footer>
+<script src="script.js"></script>
+<script>
+{
+const T=[
+ ['2021','First mixes at 15','Kai starts DJing and posts his first mixes on YouTube, including a Tim Hox mix and a Kaaze mix.'],
+ ['2025','First year of his music career','DJ Spare starts releasing his own tracks with labels like Mustache Crew Records.'],
+ ['2026','Live at Swag Goat Festival','He plays a full DJ set at Swag Goat Festival.'],
+ ['Sep 2026','Hit My Phone','New single "Hit My Phone" comes out on LFTD Global.'],
+ ['Oct 2026','Drive Me Home','"Drive Me Home" comes out with Mustache Crew Records.'],
+ ['Dec 2026','Second Spotify Wrapped','16.1K streams from 6.9K listeners in 108 countries this year.']
+];
+document.getElementById('tl').innerHTML=T.map(x=>`<div><b>${x[0]}</b><strong>${x[1]}</strong><p class="mute">${x[2]}</p></div>`).join('');
+renderVids(document.getElementById('sets'),[
+ ['zuFw_ODHWnU','Full Set @ Swag Goat Festival','big'],
+ ['Bl3dV0d5pc0','Tim Hox Mix (age 15)'],
+ ['zwge8y3FXDw','Mixing Kaaze Songs (age 15)']
+]);
+renderVids(document.getElementById('more'),[
+ ['mozPJ78phe0','Trigger with Jack Brown'],
+ ['deTg3PbYNvk','XTC with Phlamyx'],
+ ['Losz_eS7G5s','Baddies'],
+ ['JXYNH9GDLKs','Raindrops']
+]);
+}
+</script>
+</body>
+</html>

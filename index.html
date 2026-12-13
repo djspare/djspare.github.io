@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Spare | Official Website</title>
+<meta name="claude:search" content="Official website for DJ Spare, a UK DJ and music producer, with a glowing logo welcome screen, latest releases, videos, Spotify stats and a booking form. Dark black and green music artist site, like a DJ press kit or EPK home page.">
+<meta name="description" content="DJ Spare (Kai Smith) is a 21 year old DJ and music producer from the UK. Listen to 'Hit My Phone' and 'Drive Me Home', watch his sets and book DJ Spare.">
+<meta property="og:title" content="DJ Spare | Official Website">
+<meta property="og:description" content="UK DJ and producer. 'Hit My Phone' and 'Drive Me Home' out now.">
+<meta property="og:image" content="https://djspare.github.io/logo.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+<!-- WELCOME SCREEN (about 7 seconds) -->
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 45%,#0b2a16 0,#050806 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .8s,visibility .8s;padding:20px;text-align:center}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .ring{width:min(240px,58vw);aspect-ratio:1;border-radius:50%;position:relative;animation:pop 1.2s cubic-bezier(.2,1.4,.4,1) both}
+#intro .ring img{width:100%;height:100%;border-radius:50%;border:3px solid var(--g);box-shadow:0 0 40px rgba(34,227,107,.6),0 0 110px rgba(34,227,107,.25);animation:glow 1.6s ease-in-out infinite alternate}
+#intro .ring::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px solid rgba(34,227,107,.35);animation:pulse 1.8s ease-out infinite}
+#intro h1{font-size:clamp(44px,11vw,96px);opacity:0;animation:up .9s .9s forwards}
+#intro p{margin:0;color:var(--mute);font-weight:600;opacity:0;animation:up .9s 1.6s forwards}
+.eq{display:flex;gap:6px;align-items:flex-end;height:46px;opacity:0;animation:up .6s 2.2s forwards}
+.eq i{width:8px;background:var(--g);border-radius:4px;animation:bar .9s ease-in-out infinite alternate}
+.eq i:nth-child(2n){animation-duration:.6s}.eq i:nth-child(3n){animation-duration:1.1s}.eq i:nth-child(4n){animation-duration:.75s}
+.load{width:min(280px,70vw);height:4px;background:#13261a;border-radius:4px;overflow:hidden}
+.load b{display:block;height:100%;width:0;background:var(--g);animation:fill 7s linear forwards}
+#skip{position:absolute;top:18px;right:18px;padding:10px 18px}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes glow{to{box-shadow:0 0 70px rgba(34,227,107,.9),0 0 160px rgba(34,227,107,.35)}}
+@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bar{from{height:8px}to{height:46px}}
+@keyframes fill{to{width:100%}}
+</style>
+<div id="intro" aria-label="Welcome">
+  <button class="btn ghost" id="skip">Enter site</button>
+  <div class="ring"><img src="logo.jpg" alt="DJ Spare logo"></div>
+  <h1>DJ <span>SPARE</span></h1>
+  <p>DJ &amp; PRODUCER · UK</p>
+  <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="load"><b></b></div>
+</div>
+
+<nav id="nav"></nav>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;min-height:86vh;display:flex;align-items:center;border:0;padding:60px 0;
+ background:radial-gradient(ellipse at 75% 40%,rgba(34,227,107,.28),transparent 55%),linear-gradient(180deg,rgba(5,8,6,.6),var(--bg)),url("https://i.ytimg.com/vi/zuFw_ODHWnU/hqdefault.jpg") center/cover no-repeat}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.tag{color:var(--g);font-weight:800;margin-bottom:14px}
+.hero h1{font-size:clamp(64px,13vw,150px)}
+.hero p{font-size:19px;color:#cfe0d4;max-width:520px;margin:18px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.feat{background:rgba(12,19,14,.88);border:1px solid var(--line);border-radius:18px;padding:16px}
+.feat p{margin:0 0 10px;font-weight:800;color:var(--g)}
+.feat a.alt{display:flex;gap:12px;align-items:center;margin-top:12px;text-decoration:none;font-weight:600}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="tag">DJ &amp; PRODUCER · UK</div>
+    <h1>DJ <span>SPARE</span></h1>
+    <p>21 year old DJ and producer making slap house and dance music. New singles "Hit My Phone" and "Drive Me Home" are out now.</p>
+    <div class="cta">
+      <a class="btn" href="https://open.spotify.com/artist/2Pr8lBPforDfEUSQFMMPYg" target="_blank" rel="noopener">Listen on Spotify</a>
+      <a class="btn ghost" href="#book">Book DJ Spare</a>
+    </div>
+  </div>
+  <div class="feat">
+    <p>OUT NOW: HIT MY PHONE</p>
+    <iframe style="border-radius:12px;border:0;display:block" src="https://open.spotify.com/embed/track/1rSK5ZYYBano8GsZ3RNy93?theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Hit My Phone on Spotify"></iframe>
+    <iframe style="border-radius:12px;border:0;display:block;margin-top:10px" src="https://open.spotify.com/embed/track/0pU7vmr8po1hA0juuvrAM3?theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Drive Me Home on Spotify"></iframe>
+  </div>
+</div></header>
+
+<!-- LATEST -->
+<section><div class="wrap">
+  <h2>LATEST <span>RELEASES</span></h2>
+  <div class="grid" id="latest"></div>
+  <p style="margin-top:28px"><a class="btn ghost" href="music.html">See all music</a></p>
+</div></section>
+
+<!-- VIDEOS -->
+<section><div class="wrap">
+  <h2>NEW <span>VIDEOS</span></h2>
+  <div class="vids" id="vids"></div>
+  <p style="margin-top:28px"><a class="btn ghost" href="story.html">Watch his live sets</a></p>
+</div></section>
+
+<!-- WRAPPED -->
+<section><div class="wrap">
+  <h2>2026 <span>ON SPOTIFY</span></h2>
+  <div class="stats">
+    <div><b>16.1K</b><span class="mute">Streams</span></div>
+    <div><b>6.9K</b><span class="mute">Listeners</span></div>
+    <div><b>108</b><span class="mute">Countries</span></div>
+    <div><b>787</b><span class="mute">Hours played</span></div>
+  </div>
+  <p class="mute" style="margin-top:16px">From DJ Spare's Spotify Wrapped 2026.</p>
+</div></section>
+
+<!-- ABOUT TEASER -->
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.ab img{width:min(320px,70vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--g);box-shadow:0 0 60px rgba(34,227,107,.35);justify-self:center}
+@media(max-width:800px){.ab{grid-template-columns:1fr;gap:28px}}
+</style>
+<section><div class="wrap ab">
+  <img src="logo.jpg" alt="DJ Spare logo">
+  <div>
+    <h2>MEET <span>KAI</span></h2>
+    <p>DJ Spare is Kai Smith, a 21 year old DJ and producer from the UK. He started mixing at 15, posted his first mixes on YouTube, and now releases his own slap house and dance tracks with record labels.</p>
+    <div class="chips" style="margin:20px 0 26px"><span>LFTD Global</span><span>Mustache Crew Records</span><span>The Anchor Records</span><span>Gangster City Label</span><span>Almighty1 Music</span><span>Deep House Natural</span><span>G-Mafia Records</span></div>
+    <a class="btn ghost" href="story.html">Read his story</a>
+  </div>
+</div></section>
+
+<!-- FEATURED SET -->
+<section><div class="wrap">
+  <h2>LIVE AT <span>SWAG GOAT FESTIVAL</span></h2>
+  <p class="mute" style="margin:-12px 0 24px">Watch DJ Spare's full 28 minute set.</p>
+  <div class="vids" id="set"></div>
+</div></section>
+
+<!-- FOLLOW -->
+<style>
+.fol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fol a{display:flex;flex-direction:column;gap:4px;padding:22px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
+.fol a:hover{border-color:var(--g);transform:translateY(-3px)}
+.fol b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;color:var(--g)}
+@media(max-width:800px){.fol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:340px){.fol{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+  <h2>FOLLOW <span>DJ SPARE</span></h2>
+  <div class="fol">
+    <a href="https://www.instagram.com/djspare01" target="_blank" rel="noopener"><b>Instagram</b><span class="mute">@djspare01</span></a>
+    <a href="https://www.tiktok.com/@djspare01" target="_blank" rel="noopener"><b>TikTok</b><span class="mute">@djspare01</span></a>
+    <a href="https://www.youtube.com/@djspare416" target="_blank" rel="noopener"><b>YouTube</b><span class="mute">@djspare416</span></a>
+    <a href="https://open.spotify.com/artist/2Pr8lBPforDfEUSQFMMPYg" target="_blank" rel="noopener"><b>Spotify</b><span class="mute">DJ Spare</span></a>
+    <a href="https://soundcloud.com/user-871210296" target="_blank" rel="noopener"><b>SoundCloud</b><span class="mute">DJ Spare</span></a>
+    <a href="https://linktr.ee/djspare01" target="_blank" rel="noopener"><b>Linktree</b><span class="mute">All links</span></a>
+  </div>
+</div></section>
+
+<!-- BOOKINGS -->
+<style>
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+.mail{display:inline-block;padding:8px 0;font-size:clamp(20px,3vw,28px);font-weight:800;color:var(--g);word-break:break-all;text-decoration:none}
+form{display:grid;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;background:#050806;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:transparent}
+.hp{display:none}
+@media(max-width:800px){.book{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+<section id="book"><div class="wrap book">
+  <div>
+    <h2>BOOK <span>DJ SPARE</span></h2>
+    <p>Club nights, festivals, private events and collabs. Fill in the form and your request goes straight to DJ Spare's inbox.</p>
+    <p class="mute" style="margin:26px 0 6px">Or email directly</p>
+    <a class="mail" href="mailto:djspare01@gmail.com">djspare01@gmail.com</a>
+  </div>
+  <form action="https://formsubmit.co/djspare01@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New booking request from djspare website">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+    <div class="row">
+      <label>Your name<input name="Name" required></label>
+      <label>Your email<input name="email" type="email" required></label>
+    </div>
+    <div class="row">
+      <label>Type of booking<select name="Booking type"><option>Club night</option><option>Festival</option><option>Private event</option><option>Collab / remix</option><option>Other</option></select></label>
+      <label>Event date<input name="Event date" type="date"></label>
+    </div>
+    <label>Location<input name="Location"></label>
+    <label>Message<textarea name="Message" rows="5" required></textarea></label>
+    <button class="btn" type="submit">Send Booking Request</button>
+  </form>
+</div></section>
+
+<footer id="footer"></footer>
+
+<script src="script.js"></script>
+<script>
+{
+renderCards(document.getElementById('latest'),[
+ {t:'Drive Me Home',s:'Oct 2026 · Mustache Crew Records',yt:'d5C8mWCpZ7U',url:'https://open.spotify.com/track/0pU7vmr8po1hA0juuvrAM3'},
+ {t:'Hit My Phone',s:'Sep 2026 · LFTD Global',yt:'AAFHwcHdZh4',url:'https://open.spotify.com/track/1rSK5ZYYBano8GsZ3RNy93'},
+ {t:'Baddies',s:'Single',yt:'Losz_eS7G5s',url:'https://www.youtube.com/watch?v=Losz_eS7G5s'},
+ {t:'Raindrops',s:'Single',yt:'JXYNH9GDLKs',url:'https://www.youtube.com/watch?v=JXYNH9GDLKs'}
+]);
+renderVids(document.getElementById('vids'),[
+ ['AAFHwcHdZh4','Hit My Phone (visualiser)'],
+ ['d5C8mWCpZ7U','Drive Me Home (visualiser)']
+]);
+renderVids(document.getElementById('set'),[
+ ['zuFw_ODHWnU','Full Set @ Swag Goat Festival','big']
+]);
+
+// welcome screen: shows once per visit, about 7 seconds, can be skipped
+const intro=document.getElementById('intro');
+let seen=false;try{seen=sessionStorage.getItem('intro')==='1'}catch(e){}
+const close=()=>{intro.classList.add('gone');document.body.style.overflow='';try{sessionStorage.setItem('intro','1')}catch(e){}};
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){intro.remove()}
+else{document.body.style.overflow='hidden';setTimeout(close,7200);document.getElementById('skip').addEventListener('click',close)}
+}
+</script>
+</body>
+</html>
